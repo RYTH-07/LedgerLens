@@ -1,0 +1,18 @@
+# Put this file at .github/workflows/ci.yml in the PR that adds the walking skeleton.
+# It fails until backend/requirements.txt and at least one test in backend/tests exist.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"   # change to your pinned Python version
+      - run: pip install -r backend/requirements.txt
+      - run: ruff check backend    # ruff must be listed in backend/requirements.txt
+      - run: pytest backend
